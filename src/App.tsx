@@ -172,31 +172,39 @@ export default function App() {
   useEffect(() => {
     const el = mountRef.current;
     if (!el) return;
-    const ctrl = new OrbitSceneController(
-      el,
-      {
-        mode: effectiveMode,
-        timeHours: 0,
-        burnPreview: false,
-        radarHour: 5,
-        deadlineHour: 14,
-        missDistanceM: 208,
-        sigmaM: 150,
-        sectionIndex: sceneIndex,
-        reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-        satelliteSpeed: 0.14,
-        isPlaying: true,
-        sidebarOffsetPx: 0,
-      },
-      () => setTexturesReady(true)
-    );
-    ctrl.setSpeedOverlayCallback((items) => {
-      speedUpdaterRef.current?.(items);
-    });
-    controllerRef.current = ctrl;
+    let ctrl: OrbitSceneController | null = null;
+    try {
+      ctrl = new OrbitSceneController(
+        el,
+        {
+          mode: effectiveMode,
+          timeHours: 0,
+          burnPreview: false,
+          radarHour: 5,
+          deadlineHour: 14,
+          missDistanceM: 208,
+          sigmaM: 150,
+          sectionIndex: sceneIndex,
+          reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+          satelliteSpeed: 0.14,
+          isPlaying: true,
+          sidebarOffsetPx: 0,
+        },
+        () => setTexturesReady(true)
+      );
+      ctrl.setSpeedOverlayCallback((items) => {
+        speedUpdaterRef.current?.(items);
+      });
+      controllerRef.current = ctrl;
+    } catch (err) {
+      console.error('WebGL initialization failed:', err);
+      setTexturesReady(true);
+    }
     return () => {
-      ctrl.setSpeedOverlayCallback(undefined);
-      ctrl.dispose();
+      if (ctrl) {
+        ctrl.setSpeedOverlayCallback(undefined);
+        ctrl.dispose();
+      }
       controllerRef.current = null;
     };
   }, []);
