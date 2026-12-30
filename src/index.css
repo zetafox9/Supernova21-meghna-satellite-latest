@@ -1,0 +1,661 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #03030d;
+  --panel: #0b0820;
+  --panel-solid: rgba(11, 8, 32, 0.94);
+  --well: #050412;
+  --grad-blue: #0052ff;
+  --grad-indigo: #4b0082;
+  --grad-purple: #7a00b8;
+  --grad-magenta: #ff0055;
+  --accent-grad: linear-gradient(90deg, #0052ff 0%, #7a00b8 52%, #ff0055 100%);
+  --accent-grad-soft: linear-gradient(90deg, rgba(0, 82, 255, 0.28) 0%, rgba(122, 0, 184, 0.26) 52%, rgba(255, 0, 85, 0.24) 100%);
+  --line: #7a00b8;
+  --line-soft: rgba(122, 0, 184, 0.32);
+  --ink: #f5effa;
+  --dim: #c3b6d4;
+  --sat: #7fd1bd;
+  --deb: #ff4d82;
+  --sun: #e8b15a;
+  --og-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.68;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid #ff0055;
+    outline-offset: 2px;
+  }
+}
+
+.font-mono-num {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle electric-blue -> royal-purple -> magenta ambient sheen on cards */
+[data-ui-panel]:not(aside):not(nav) {
+  background-image: linear-gradient(
+    132deg,
+    rgba(0, 82, 255, 0.14) 0%,
+    rgba(122, 0, 184, 0.08) 44%,
+    rgba(255, 0, 85, 0.06) 100%
+  );
+  border-color: rgba(122, 0, 184, 0.65);
+}
+
+.og-gradient-btn {
+  background-image: linear-gradient(95deg, #0052ff 0%, #7a00b8 54%, #ff0055 100%);
+  box-shadow:
+    0 0 18px rgba(122, 0, 184, 0.48),
+    0 0 8px rgba(255, 0, 85, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.og-gradient-btn:hover {
+  filter: brightness(1.1);
+}
+
+.og-gradient-underline {
+  background-image: linear-gradient(90deg, #0052ff 0%, #7a00b8 52%, #ff0055 100%);
+  box-shadow:
+    0 0 12px rgba(255, 0, 85, 0.8),
+    0 0 8px rgba(0, 82, 255, 0.72);
+}
+
+.og-gradient-track {
+  background-image: linear-gradient(90deg, #0052ff 0%, #7a00b8 54%, #ff0055 100%);
+  box-shadow:
+    0 0 10px rgba(122, 0, 184, 0.8),
+    0 0 6px rgba(255, 0, 85, 0.6);
+}
+
+.top-nav-pill {
+  background-color: rgba(6, 5, 20, 0.88);
+  border: 1px solid rgba(122, 0, 184, 0.52);
+  background-image:
+    radial-gradient(ellipse 170px 48px at 0% 100%, rgba(0, 82, 255, 0.42) 0%, rgba(0, 82, 255, 0) 75%),
+    radial-gradient(ellipse 200px 48px at 50% 100%, rgba(122, 0, 184, 0.24) 0%, rgba(75, 0, 130, 0) 75%),
+    radial-gradient(ellipse 170px 48px at 100% 100%, rgba(255, 0, 85, 0.36) 0%, rgba(255, 0, 85, 0) 75%),
+    linear-gradient(
+      90deg,
+      rgba(0, 82, 255, 0.16) 0%,
+      rgba(75, 0, 130, 0.12) 50%,
+      rgba(255, 0, 85, 0.14) 100%
+    );
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.68),
+    0 0 26px rgba(122, 0, 184, 0.34),
+    0 0 12px rgba(0, 82, 255, 0.24),
+    inset 0 1px 0 rgba(196, 168, 255, 0.26),
+    inset 0 -1px 0 rgba(255, 0, 85, 0.32);
+}
+
+.floating-control-pill {
+  background-color: rgba(7, 5, 22, 0.86);
+  border: 1px solid rgba(122, 0, 184, 0.48);
+  background-image: linear-gradient(
+    115deg,
+    rgba(0, 82, 255, 0.2) 0%,
+    rgba(75, 0, 130, 0.18) 52%,
+    rgba(255, 0, 85, 0.16) 100%
+  );
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.58),
+    0 0 18px rgba(122, 0, 184, 0.24),
+    inset 0 1px 0 rgba(210, 178, 255, 0.2);
+  transition:
+    transform 240ms var(--og-ease),
+    opacity 220ms var(--og-ease),
+    border-color 220ms var(--og-ease),
+    background-color 220ms var(--og-ease),
+    box-shadow 260ms var(--og-ease);
+}
+
+.floating-control-pill.visionary-active {
+  background-color: rgba(24, 6, 22, 0.92);
+  border-color: #ff073a;
+  background-image: linear-gradient(
+    115deg,
+    rgba(255, 7, 58, 0.22) 0%,
+    rgba(122, 0, 184, 0.2) 55%,
+    rgba(57, 255, 20, 0.14) 100%
+  );
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.58),
+    0 0 22px rgba(255, 7, 58, 0.44),
+    inset 0 0 12px rgba(255, 0, 85, 0.2);
+}
+
+.floating-control-pill.speed-active {
+  background-color: rgba(8, 10, 34, 0.92);
+  border-color: #ff0055;
+  background-image: linear-gradient(
+    105deg,
+    rgba(0, 82, 255, 0.34) 0%,
+    rgba(122, 0, 184, 0.3) 55%,
+    rgba(255, 0, 85, 0.28) 100%
+  );
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.58),
+    0 0 22px rgba(122, 0, 184, 0.52),
+    0 0 10px rgba(255, 0, 85, 0.35),
+    inset 0 0 12px rgba(0, 82, 255, 0.24);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom hairline range sliders tuned to electric blue -> purple -> magenta */
+input[type="range"].og-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 30px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].og-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(0, 82, 255, 0.55), rgba(122, 0, 184, 0.6), rgba(255, 0, 85, 0.55));
+  border: 1px solid rgba(210, 178, 255, 0.2);
+}
+
+input[type="range"].og-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #62b0ff, #ff0055);
+  border: 2px solid var(--well);
+  box-shadow: 0 0 10px rgba(255, 0, 85, 0.65);
+  margin-top: -7px;
+  transition: transform 180ms var(--og-ease);
+}
+
+input[type="range"].og-range:hover::-webkit-slider-thumb,
+input[type="range"].og-range:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+
+input[type="range"].og-range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(0, 82, 255, 0.55), rgba(122, 0, 184, 0.6), rgba(255, 0, 85, 0.55));
+  border: 1px solid rgba(210, 178, 255, 0.2);
+}
+
+input[type="range"].og-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #ff0055;
+  border: 2px solid var(--well);
+  box-shadow: 0 0 10px rgba(255, 0, 85, 0.65);
+}
+
+/* ================================================================
+   SILKY 60-90HZ GPU-COMPOSITED PANEL / DRAWER / PILL / PAGE MOTION
+   Uses transform + opacity only (no layout thrashing or blur churn)
+   ================================================================ */
+@keyframes verdict-pop {
+  from {
+    transform: translate3d(0, 4px, 0) scale(1.06);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes og-panel-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes og-panel-exit {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.985);
+  }
+}
+
+@keyframes og-drawer-up-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.982);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes og-drawer-up-exit {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.982);
+  }
+}
+
+@keyframes og-pill-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes og-pill-exit {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0) scale(0.96);
+  }
+}
+
+@keyframes og-fade-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes og-fade-exit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes og-page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes og-nav-underline-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0.35);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes og-bg-fade {
+  from {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.verdict-pop {
+  animation: verdict-pop 280ms var(--og-ease);
+}
+
+.og-panel-enter {
+  will-change: transform, opacity;
+  animation: og-panel-enter 280ms var(--og-ease) both;
+}
+
+.og-panel-exit {
+  will-change: transform, opacity;
+  animation: og-panel-exit 220ms var(--og-ease) both;
+}
+
+.og-drawer-up-enter {
+  will-change: transform, opacity;
+  animation: og-drawer-up-enter 300ms var(--og-ease) both;
+}
+
+.og-drawer-up-exit {
+  will-change: transform, opacity;
+  animation: og-drawer-up-exit 230ms var(--og-ease) both;
+}
+
+.og-pill-enter {
+  will-change: transform, opacity;
+  animation: og-pill-enter 250ms var(--og-ease) both;
+}
+
+.og-pill-exit {
+  will-change: transform, opacity;
+  animation: og-pill-exit 200ms var(--og-ease) both;
+}
+
+.og-fade-enter {
+  will-change: opacity;
+  animation: og-fade-enter 220ms var(--og-ease) both;
+}
+
+.og-fade-exit {
+  will-change: opacity;
+  animation: og-fade-exit 180ms var(--og-ease) both;
+}
+
+.og-page-enter {
+  will-change: transform, opacity;
+  animation: og-page-enter 320ms var(--og-ease) both;
+}
+
+.og-bg-fade {
+  will-change: transform, opacity;
+  animation: og-bg-fade 360ms var(--og-ease) both;
+}
+
+.og-nav-underline {
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation: og-nav-underline-in 260ms var(--og-ease) both;
+}
+
+.og-stagger-1 {
+  animation-delay: 40ms;
+}
+
+.og-stagger-2 {
+  animation-delay: 85ms;
+}
+
+.og-stagger-3 {
+  animation-delay: 130ms;
+}
+
+.og-stagger-4 {
+  animation-delay: 175ms;
+}
+
+.og-stagger-5 {
+  animation-delay: 220ms;
+}
+
+.og-stagger-6 {
+  animation-delay: 265ms;
+}
+
+/* ================================================================
+   FALLING-FROM-SPACE RE-ENTRY LOADING SCREEN (compositor-only)
+   Stationary center card with high-speed upward streaks & wind rush
+   ================================================================ */
+@keyframes reentry-streak-up {
+  0% {
+    transform: translate3d(0, 118vh, 0) scaleY(1);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--s-opacity, 0.85);
+  }
+  84% {
+    opacity: var(--s-opacity, 0.85);
+  }
+  100% {
+    transform: translate3d(0, -125vh, 0) scaleY(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes reentry-plasma-rise {
+  0% {
+    transform: translate3d(0, 46px, 0) scaleY(0.92);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) scaleY(1.12);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(0, 46px, 0) scaleY(0.92);
+    opacity: 0.45;
+  }
+}
+
+@keyframes reentry-micro-shake {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  14% {
+    transform: translate3d(-1.4px, 1.1px, 0);
+  }
+  29% {
+    transform: translate3d(1.6px, -0.9px, 0);
+  }
+  44% {
+    transform: translate3d(-1.1px, -1.3px, 0);
+  }
+  59% {
+    transform: translate3d(1.2px, 1.2px, 0);
+  }
+  74% {
+    transform: translate3d(-0.8px, 0.9px, 0);
+  }
+  88% {
+    transform: translate3d(0.9px, -0.6px, 0);
+  }
+}
+
+@keyframes reentry-nebula-rush {
+  0% {
+    transform: translate3d(0, 28px, 0) scale(1);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate3d(0, -32px, 0) scale(1.08);
+    opacity: 0.44;
+  }
+  100% {
+    transform: translate3d(0, 28px, 0) scale(1);
+    opacity: 0.28;
+  }
+}
+
+@keyframes reentry-heat-pulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scaleX(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.03);
+  }
+}
+
+@keyframes loader-bar-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes camp-logo-float {
+  0%, 100% {
+    transform: translate3d(0, -5px, 0) scale(1);
+    opacity: 0.96;
+  }
+  50% {
+    transform: translate3d(0, 6px, 0) scale(1.022);
+    opacity: 1;
+  }
+}
+
+@keyframes loader-sat-thruster {
+  0%, 100% {
+    transform: translate3d(0, -50%, 0) scaleX(0.92);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(-2px, -50%, 0) scaleX(1.18);
+    opacity: 1;
+  }
+}
+
+.reentry-streak {
+  will-change: transform, opacity;
+  animation: reentry-streak-up linear infinite;
+}
+
+.reentry-shake {
+  will-change: transform;
+  animation: reentry-micro-shake 220ms linear infinite;
+}
+
+.reentry-settled {
+  transform: translate3d(0, 0, 0);
+  transition: transform 700ms var(--og-ease);
+}
+
+.camp-logo-float {
+  will-change: transform, opacity;
+  animation: camp-logo-float 3.4s ease-in-out infinite;
+}
+
+.camp-logo-settled {
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: transform 650ms var(--og-ease), opacity 400ms var(--og-ease);
+}
+
+.loader-sat-thruster {
+  will-change: transform, opacity;
+  animation: loader-sat-thruster 420ms ease-in-out infinite;
+}
+
+.reentry-plasma-plume {
+  will-change: transform, opacity;
+  animation: reentry-plasma-rise 680ms ease-in-out infinite;
+}
+
+.reentry-heat-rim {
+  will-change: transform, opacity;
+  animation: reentry-heat-pulse 420ms ease-in-out infinite;
+}
+
+.loader-nebula {
+  animation: reentry-nebula-rush 3.6s ease-in-out infinite;
+}
+
+.loader-nebula-slow {
+  animation: reentry-nebula-rush 5.2s ease-in-out infinite reverse;
+}
+
+.loader-progress-bar {
+  background: linear-gradient(90deg, #0052ff 0%, #7a00b8 42%, #ff0055 78%, #ffb2d1 100%);
+  background-size: 200% 100%;
+  animation: loader-bar-shimmer 1.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .verdict-pop,
+  .og-panel-enter,
+  .og-panel-exit,
+  .og-drawer-up-enter,
+  .og-drawer-up-exit,
+  .og-pill-enter,
+  .og-pill-exit,
+  .og-fade-enter,
+  .og-fade-exit,
+  .og-page-enter,
+  .og-bg-fade,
+  .og-nav-underline,
+  .reentry-streak,
+  .reentry-shake,
+  .reentry-plasma-plume,
+  .reentry-heat-rim,
+  .camp-logo-float,
+  .loader-sat-thruster,
+  .loader-nebula,
+  .loader-nebula-slow,
+  .loader-progress-bar {
+    animation: none;
+  }
+}
+
+.og-reduced-motion .verdict-pop,
+.og-reduced-motion .og-panel-enter,
+.og-reduced-motion .og-panel-exit,
+.og-reduced-motion .og-drawer-up-enter,
+.og-reduced-motion .og-drawer-up-exit,
+.og-reduced-motion .og-pill-enter,
+.og-reduced-motion .og-pill-exit,
+.og-reduced-motion .og-fade-enter,
+.og-reduced-motion .og-fade-exit,
+.og-reduced-motion .og-page-enter,
+.og-reduced-motion .og-bg-fade,
+.og-reduced-motion .og-nav-underline,
+.og-reduced-motion .reentry-streak,
+.og-reduced-motion .reentry-shake,
+.og-reduced-motion .reentry-plasma-plume,
+.og-reduced-motion .reentry-heat-rim,
+.og-reduced-motion .camp-logo-float,
+.og-reduced-motion .loader-sat-thruster,
+.og-reduced-motion .loader-nebula,
+.og-reduced-motion .loader-nebula-slow,
+.og-reduced-motion .loader-progress-bar {
+  animation: none !important;
+}

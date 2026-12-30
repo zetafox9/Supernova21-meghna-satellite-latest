@@ -1,0 +1,6 @@
+{
+  "name": "OrbitGuard 3D",
+  "description": "Interactive 3D satellite collision-avoidance decision tool featuring a realistic Earth model, free-rotating Meghna-Sat 1 perspective, 26-hour conjunction timeline, uncertainty explorer, and maneuver decision checks by team Supernova-21.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
